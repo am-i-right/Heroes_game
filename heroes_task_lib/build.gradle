@@ -1,0 +1,15 @@
+plugins {
+    id 'base'
+}
+
+// Библиотека предоставлена в виде готового JAR.
+configurations {
+    gameApi {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    gameApi file('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+}

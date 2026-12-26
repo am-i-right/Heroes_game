@@ -1,0 +1,2 @@
+rootProject.name = 'heroes-battle'
+include 'heroes', 'heroes_task', 'heroes_task_lib'

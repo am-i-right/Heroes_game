@@ -1,0 +1,39 @@
+plugins {
+    id 'base'
+}
+
+def gameJar = file('Heroes Battle-1.0.0.jar')
+def javaCommand = new File(System.getProperty('java.home'), 'bin/java')
+
+configurations {
+    algorithms {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    algorithms project(path: ':heroes_task', configuration: 'runtimeElements')
+}
+
+tasks.register('installPlugin', Copy) {
+    from configurations.algorithms
+    into 'jars'
+}
+
+assemble.dependsOn installPlugin
+
+// Запускаем в отдельной JVM. В classpath есть только игра, плагин ищет её загрузчик.
+tasks.register('smokeTest', Exec) {
+    group = 'verification'
+    dependsOn installPlugin
+    commandLine javaCommand, '-cp', gameJar, 'src/test/java/GameSmokeTest.java'
+}
+
+check.dependsOn smokeTest
+
+tasks.register('run', Exec) {
+    group = 'application'
+    dependsOn installPlugin
+    commandLine javaCommand, '-jar', gameJar
+}
